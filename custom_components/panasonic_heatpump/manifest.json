@@ -8,6 +8,10 @@
   ],
   "version": "2.0.0",
   "config_flow": true,
-  "documentation": "https://github.com/lsochanowski/GoHeishaMon",
-  "iot_class": "local_push"
+  "documentation": "https://github.com/ArekKubacki/Panasonic_Heat_Pump#readme",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/ArekKubacki/Panasonic_Heat_Pump/issues",
+  "codeowners": [
+    "@ArekKubacki"
+  ]
 }
