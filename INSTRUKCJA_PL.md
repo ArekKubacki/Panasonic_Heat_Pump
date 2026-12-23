@@ -1,4 +1,4 @@
-# Panasonic Heat Pump Integration 2.0.0
+# Panasonic Heat Pump Integration 2.0.2
 
 Pakiet dla CZ-TAW1 z GoHeishaMon lsochanowski i dotychczasową konfiguracją MQTT. Zachowuje domenę panasonic_heatpump oraz identyfikatory 34 encji z przesłanej wersji. HeishaOpt i firmware pozostają bez zmian.
 
@@ -33,7 +33,8 @@ Nazwy poniżej są końcówkami identyfikatorów lub nazw encji. HA może dodać
 | pump_speed | sensor …pump_speed |
 | heater_on | binary_sensor …internal_heater_state |
 | ext_heater_on | binary_sensor …external_heater_state |
-| heater_hours | sensor …room_heater_operations_hours |
+| heater_hours | sensor …heishaopt_heater_hours (h, statystyki minimum i maksimum) |
+| three_way_valve | sensor …heishaopt_valve (0 = CO, 1 = CWU) |
 | outdoor_pipe | sensor …outside_pipe_temp |
 | tank_temp | sensor …current_dhw_temperature |
 | tank_elec | sensor …dhw_energy_consumption |
@@ -41,6 +42,12 @@ Nazwy poniżej są końcówkami identyfikatorów lub nazw encji. HA może dodać
 | model | …heat_pump_model tylko gdy wersja rozpoznaje ten tekst. Jeśli dostępny jest wybór modelu, potwierdź dokładny model ręcznie |
 
 W 0.27.0 wymagane są room, outdoor, weather, price, heat_power, elec_power, outlet. W analizowanej wersji dev wymagane są room, heat_power, elec_power, outlet, outdoor_hp i dla taryfy dynamicznej price. W tej wersji prognoza pochodzi z Open-Meteo. Nie wymuszaj doboru podobnego modelu. Po aktualizacji sprawdź mapowanie i ewentualne nowe pola. Pełne statystyki pojawiają się z czasem.
+
+## Statystyki od 2.0.2
+
+Po aktualizacji zrestartuj HA i w HeishaOpt wybierz ponowną konfigurację źródeł. Zmień heater_hours i three_way_valve zgodnie z tabelą. Te odczyty korzystają z tych samych tematów MQTT. Oryginalny licznik room_heater_operations_hours i tekstowy three_way_valve zachowują swoje identyfikatory i klasy. Nie zmieniaj ich przez customize.
+
+Nowe encje zaczynają gromadzić własną historię od pierwszych odczytów. W Narzędziach deweloperskich → Statystyki sprawdź, czy po pełnej godzinie pomiarów i agregacji pojawiły się dane. Jeżeli ich brakuje, sprawdź filtry Recorder oraz jednostki i bieżące wartości encji. Powiadomienie HeishaOpt może zostać do następnego dopasowania modelu.
 
 ## Granice sterowania
 
@@ -54,7 +61,7 @@ Pakiet przygotowuje źródła do monitorowania i planowania. Nie uruchamia autom
 
 ## Odczyty i diagnostyka
 
-- Opcja rozszerzeń jest początkowo wyłączona. Dodaje 26 domyślnie aktywnych encji oraz opcjonalny model i 44 dodatkowe odczyty wyłączone w rejestrze HA. Włączaj je pojedynczo zależnie od wyposażenia pompy.
+- Opcja rozszerzeń jest początkowo wyłączona. Dodaje 28 domyślnie aktywnych encji oraz opcjonalny model i 44 dodatkowe odczyty wyłączone w rejestrze HA. Włączaj je pojedynczo zależnie od wyposażenia pompy.
 - Po włączeniu rozszerzeń sensory telemetryczne i statusy binarne tracą wartość po 15 minutach bez świeżej próbki danego parametru. Sprawdzenie następuje co 30 s. telemetry_online wskazuje, czy w tym czasie przyszła jakakolwiek bieżąca wiadomość z gałęzi sdc. Komunikaty retained nie odświeżają tych pomiarów. Jeżeli ForceRefreshTime wynosi co najmniej 900 s, mogą pojawiać się luki. Nie traktuj telemetry_online jako blokady wyjść.
 - cop_heat i cop_dhw dzielą ostatnią moc oddawaną przez pobieraną w danym trybie. Brak danych, ujemna moc lub pobór równy zero dają unknown. Odczyty mają skok 200 W w analizowanym kodzie GoHeishaMon i przychodzą osobno. Chwilowe COP może się wahać. Nie jest to pomiar sezonowy.
 - delta_t = zasilanie − powrót w K. water_thermal_power = 4186 × przepływ [L/min] × delta_t / 60 w W dla czystej wody. Wynik może być ujemny podczas chłodzenia lub odszraniania. Dla glikolu jest przybliżony.

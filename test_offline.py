@@ -103,6 +103,21 @@ async def run(pkg,extended):
         assert val('cop_heat')==3.4 and val('cop_dhw') is None
         assert val('water_thermal_power')==4186 and val('delta_t')==5
         assert val('outside_temperature')==-6.5 and val('heating_mode')=='direct'
+        for key in ("heat_energy_production", "heat_energy_consumption", "dhw_energy_production",
+                    "main_outlet_temperature", "main_inlet_temperature", "pump_flow",
+                    "compressor_frequency", "outside_temperature", "pump_speed",
+                    "heishaopt_heater_hours", "heishaopt_valve"):
+            assert ent["sensor."+key]._attr_state_class == "measurement", key
+        assert ent["sensor.room_heater_operations_hours"]._attr_state_class == "total_increasing"
+        for hours in (995, 996):
+            await send("Room_Heater_Operations_Hours", hours)
+            assert val("heishaopt_heater_hours") == val("room_heater_operations_hours") == hours
+        for code, label in ((0, "home"), (1, "water")):
+            await send("ThreeWay_Valve_State", code)
+            assert val("heishaopt_valve") == code and val("three_way_valve") == label
+        await send("ThreeWay_Valve_State", -1)
+        await send("Room_Heater_Operations_Hours", "unknown")
+        assert val("heishaopt_valve") is None and val("heishaopt_heater_hours") is None
         assert val('heat_pump_model')=='WH-TEST'
         assert ent['binary_sensor.defrosting_state'].is_on
         assert ent['switch.heatpump_state']._attr_is_on

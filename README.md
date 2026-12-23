@@ -1,4 +1,4 @@
-# Panasonic Heat Pump 2.0.0
+# Panasonic Heat Pump 2.0.2
 
 Integracja Home Assistant dla pomp Panasonic Aquarea z modułem CZ-TAW1 i GoHeishaMon (lsochanowski). Korzysta z MQTT. Odczyty pobiera z `panasonic_heat_pump/sdc/+`, a polecenia wysyła do `panasonic_heat_pump/Set…`.
 
@@ -9,6 +9,8 @@ Integracja Home Assistant dla pomp Panasonic Aquarea z modułem CZ-TAW1 i GoHeis
 3. Uruchom ponownie Home Assistant. Przy pierwszej instalacji dodaj **Panasonic Heat Pump Integration** w ustawieniach urządzeń i usług. Przy aktualizacji zachowaj istniejący wpis.
 
 ## HeishaOpt
+
+Od wersji 2.0.2 w polach godzin pracy grzałki i zaworu trójdrogowego użyj odpowiednio końcówek `heishaopt_heater_hours` oraz `heishaopt_valve`. Są to odrębne pomiary ze statystykami dla HeishaOpt.
 
 W opcjach integracji włącz **Rozszerzoną kompatybilność z HeishaOpt** i przypisz źródła ręcznie. Zalecany jest tryb `shadow`. Aktywne sterowanie przez HeishaOpt nie zostało zweryfikowane. Nastawa od −5 do +5°C służy do korekty krzywej grzewczej.
 

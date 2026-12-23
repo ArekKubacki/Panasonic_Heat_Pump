@@ -6,7 +6,7 @@
   "dependencies": [
     "mqtt"
   ],
-  "version": "2.0.1",
+  "version": "2.0.2",
   "config_flow": true,
   "documentation": "https://github.com/ArekKubacki/Panasonic_Heat_Pump#readme",
   "iot_class": "local_push",

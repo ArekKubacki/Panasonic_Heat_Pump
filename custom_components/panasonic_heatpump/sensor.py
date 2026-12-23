@@ -132,7 +132,7 @@ def measurement(raw, unit):
 
 class Sensor(Reading, SensorEntity):
     def __init__(self, data, key, topics, unit=None, icon=None, convert=None,
-                 enabled=True, stats=True, expire=True):
+                 enabled=True, stats=True, expire=True, state_class=None):
         if convert is None:
             convert = lambda raw: measurement(raw, unit)
         super().__init__(data, key, topics, convert, enabled, expire)
@@ -140,7 +140,7 @@ class Sensor(Reading, SensorEntity):
         self._attr_icon = icon
         self._attr_device_class = CLASSES.get(unit)
         if stats:
-            self._attr_state_class = (SensorStateClass.TOTAL_INCREASING
+            self._attr_state_class = state_class or (SensorStateClass.TOTAL_INCREASING
                                       if key.endswith(("_hours", "_counter"))
                                       else SensorStateClass.MEASUREMENT)
 
@@ -171,6 +171,11 @@ async def async_setup_entry(hass, entry, async_add_entities):
                                   convert=convert, enabled=enabled, stats=unit is not None))
         pipes = ("Main_Outlet_Temp", "Main_Inlet_Temp")
         sensors.extend([
+            # HeishaOpt reads hourly min/max. Keep existing counter and text IDs intact.
+            Sensor(data, "heishaopt_heater_hours", ("Room_Heater_Operations_Hours",),
+                   "h", state_class=SensorStateClass.MEASUREMENT),
+            Sensor(data, "heishaopt_valve", ("ThreeWay_Valve_State",),
+                   convert={"0": 0, "1": 1}.get, state_class=SensorStateClass.MEASUREMENT),
             Sensor(data, "delta_t", pipes, "K", convert=delta),
             Sensor(data, "water_thermal_power", pipes + ("Pump_Flow",), "W", convert=thermal),
             Sensor(data, "cop_heat", ("Heat_Energy_Production", "Heat_Energy_Consumption"), convert=cop),
