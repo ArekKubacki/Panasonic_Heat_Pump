@@ -38,9 +38,24 @@ class PanasonicHeatPumpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 class Options(config_entries.OptionsFlow):
     async def async_step_init(self, user_input=None):
+        options = self.config_entry.options
+        errors = {}
+        defaults = options
         if user_input is not None:
-            return self.async_create_entry(title="", data={**self.config_entry.options, "outdoor_model": "", **user_input})
-        return self.async_show_form(step_id="init", data_schema=vol.Schema({
-            vol.Required(EXT, default=self.config_entry.options.get(EXT, False)): bool,
-            vol.Optional("outdoor_model", default=self.config_entry.options.get("outdoor_model", "")): vol.All(str, str.strip, str.upper, vol.Length(max=60)),
-        }))
+            model = (user_input.get("outdoor_model") or "").strip().upper()
+            if len(model) <= 60:
+                return self.async_create_entry(
+                    title="", data={**options, **user_input, "outdoor_model": model}
+                )
+            errors["outdoor_model"] = "model_too_long"
+            defaults = user_input
+
+        # Keep transforms out of the schema rendered by the HA frontend.
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema({
+                vol.Required(EXT, default=defaults.get(EXT, False)): bool,
+                vol.Optional("outdoor_model", default=defaults.get("outdoor_model", "")): str,
+            }),
+            errors=errors,
+        )

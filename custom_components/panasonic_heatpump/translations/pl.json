@@ -17,6 +17,9 @@
         },
         "description": "Dodaje pomiary, diagnostykę, przełącznik zasilania i wybór trybu. Przypisz źródła ręcznie w HeishaOpt. Zacznij w trybie shadow."
       }
+    },
+    "error": {
+      "model_too_long": "Model może mieć maksymalnie 60 znaków."
     }
   }
 }

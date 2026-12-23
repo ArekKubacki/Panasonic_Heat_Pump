@@ -68,7 +68,13 @@ async def run(pkg,extended):
     if hasattr(flow,'Options'):
         options=flow.Options()
         options.config_entry=entry
-        assert 'heishaopt' in (await options.async_step_init())['data_schema']
+        schema = (await options.async_step_init())['data_schema']
+        assert schema == {'heishaopt': bool, 'outdoor_model': str}
+        saved = await options.async_step_init({'heishaopt': True, 'outdoor_model': ' wh-test '})
+        assert saved['data']['outdoor_model'] == 'WH-TEST'
+        assert (await options.async_step_init({'heishaopt': False}))['data']['outdoor_model'] == ''
+        invalid = await options.async_step_init({'heishaopt': True, 'outdoor_model': 'X'*61})
+        assert invalid['errors']['outdoor_model'] == 'model_too_long'
     ent={}
     async def setup(entry,platforms):
         for domain in platforms:

@@ -17,6 +17,9 @@
         },
         "description": "Adds telemetry, diagnostics, power switch and mode selection. Map sources manually in HeishaOpt. Start in shadow mode."
       }
+    },
+    "error": {
+      "model_too_long": "The model must be at most 60 characters long."
     }
   }
 }
