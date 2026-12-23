@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "name": "Device name"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "heishaopt": "Extended HeishaOpt compatibility",
+          "outdoor_model": "Outdoor unit model (optional, e.g. WH-MDC07J3E5)"
+        },
+        "description": "Adds telemetry, diagnostics, power switch and mode selection. Map sources manually in HeishaOpt. Start in shadow mode."
+      }
+    }
+  }
+}

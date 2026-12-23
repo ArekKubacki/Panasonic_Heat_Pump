@@ -1,0 +1,23 @@
+{
+  "entity": {
+    "climate": {
+      "panasonic_heatpump": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "heat": "mdi:fire",
+              "cool": "mdi:snowflake-variant",
+              "auto": "mdi:arrow-decision-auto-outline",
+              "water": "mdi:water",
+              "heat_water": "mdi:heat-pump-outline",
+              "cool_water": "mdi:sun-snowflake",
+              "auto_water": "mdi:sun-snowflake-variant",
+              "defrost": "mdi:snowflake-alert",
+              "defrost_water": "mdi:snowflake-alert"
+            }
+          }
+        }
+      }
+    }
+  }
+}

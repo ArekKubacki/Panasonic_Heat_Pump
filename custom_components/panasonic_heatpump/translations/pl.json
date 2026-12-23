@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nazwa urządzenia"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "heishaopt": "Rozszerzona kompatybilność z HeishaOpt",
+          "outdoor_model": "Model jednostki zewnętrznej (opcjonalny, np. WH-MDC07J3E5)"
+        },
+        "description": "Dodaje pomiary, diagnostykę, przełącznik zasilania i wybór trybu. Przypisz źródła ręcznie w HeishaOpt. Zacznij w trybie shadow."
+      }
+    }
+  }
+}

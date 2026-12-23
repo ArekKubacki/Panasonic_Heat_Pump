@@ -1,0 +1,13 @@
+{
+  "domain": "panasonic_heatpump",
+  "name": "Panasonic Heat Pump Integration",
+  "requirements": [],
+  "integration_type": "device",
+  "dependencies": [
+    "mqtt"
+  ],
+  "version": "2.0.0",
+  "config_flow": true,
+  "documentation": "https://github.com/lsochanowski/GoHeishaMon",
+  "iot_class": "local_push"
+}
