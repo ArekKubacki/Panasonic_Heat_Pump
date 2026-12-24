@@ -1,0 +1,37 @@
+name: Publish integration release
+on:
+  push:
+    branches: [main]
+    paths:
+      - custom_components/panasonic_heatpump/manifest.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: panasonic-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the version in manifest.json
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          file=custom_components/panasonic_heatpump/manifest.json
+          version=$(gh api "repos/$repo/contents/$file?ref=$GITHUB_SHA" --jq .content | base64 -d | jq -er '.version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "$version" --repo "$repo" >/dev/null 2>&1; then
+            echo "Release $version already exists."
+            exit 0
+          fi
+          notes=$(gh api "repos/$repo/commits/$GITHUB_SHA" --jq '.commit.message')
+          gh release create "$version" --repo "$repo" --target "$GITHUB_SHA" \
+            --title "Panasonic Heat Pump $version" --notes "$notes"

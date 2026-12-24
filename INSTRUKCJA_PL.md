@@ -1,4 +1,4 @@
-# Panasonic Heat Pump Integration 2.0.2
+# Panasonic Heat Pump Integration
 
 Pakiet dla CZ-TAW1 z GoHeishaMon lsochanowski i dotychczasową konfiguracją MQTT. Zachowuje domenę panasonic_heatpump oraz identyfikatory 34 encji z przesłanej wersji. HeishaOpt i firmware pozostają bez zmian.
 

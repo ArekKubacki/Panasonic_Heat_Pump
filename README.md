@@ -1,4 +1,8 @@
-# Panasonic Heat Pump 2.0.2
+# Panasonic Heat Pump
+
+![Ikona integracji](custom_components/panasonic_heatpump/brand/icon.png)
+
+[Ostatnie wydanie](https://github.com/ArekKubacki/Panasonic_Heat_Pump/releases/latest) · [Wszystkie wersje](https://github.com/ArekKubacki/Panasonic_Heat_Pump/releases)
 
 Integracja Home Assistant dla pomp Panasonic Aquarea z modułem CZ-TAW1 i GoHeishaMon (lsochanowski). Korzysta z MQTT. Odczyty pobiera z `panasonic_heat_pump/sdc/+`, a polecenia wysyła do `panasonic_heat_pump/Set…`.
 
